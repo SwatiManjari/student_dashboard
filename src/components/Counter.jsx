@@ -29,6 +29,16 @@ function Counter()
 
         <p className="count-display">{count}</p>
 
+        <p>
+        {count < 0
+            ? "Invalid count!"
+            : count === 0
+            ? "Start studying!"
+            : count < 5
+            ? "Keep going!"
+            : "Great progress!"}
+        </p>
+
         <div className="counter-buttons">
             <button className="decrease" onClick={decrement}>
                 Decrease
