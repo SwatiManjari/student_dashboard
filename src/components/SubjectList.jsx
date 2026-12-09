@@ -1,10 +1,18 @@
-import {useState} from "react";
+import { useState, useEffect } from "react";
 
 function SubjectList()
 {
-    const [subjects,setSubjects]=useState(
-        ["React","Data Structure","Operating Systems"]
-    )
+    const [subjects, setSubjects] = useState(() => {
+    const savedSubjects = localStorage.getItem("subjects");
+
+    return savedSubjects
+        ? JSON.parse(savedSubjects)
+        : ["React", "Data Structure", "Operating Systems"];
+    });
+
+    useEffect(() => {
+    localStorage.setItem("subjects", JSON.stringify(subjects));
+}, [subjects]);
 
     const [newSubject, setNewSubject] = useState("");
 
@@ -16,7 +24,7 @@ function SubjectList()
         alert("Subject already exists!");
         return;
         }
-        setSubjects([...subjects,newSubject]);
+        setSubjects([...subjects,trimmedSubject]);
         setNewSubject("");
     }
 
