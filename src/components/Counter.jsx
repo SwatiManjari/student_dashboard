@@ -1,8 +1,12 @@
-import React, {useState} from "react";
+import React, {useState,useEffect} from "react";
 
 function Counter()
 {
     const [count,setCount]=useState(0);
+
+    useEffect(() => {
+    document.title = `Study Count: ${count}`;
+    }, [count]);
 
     function increment()
     {
