@@ -1,3 +1,13 @@
+:root {
+  --sand: #E8D8C3;
+  --light-sand: #F5EBDD;
+  --terracotta: #C66B4E;
+  --deep-terracotta: #A94F38;
+  --cobalt: #2855C5;
+  --deep-cobalt: #193B91;
+  --brown: #46352B;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,6 +15,140 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f3ef;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--sand);
+  color: var(--brown);
+}
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+.header {
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  font-size: 32px;
+  color: #493628;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #876b5b;
+  font-size: 15px;
+}
+
+.profile-section {
+  margin-bottom: 25px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: #fffdf9;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e8ddd2;
+  box-shadow: 0 4px 15px rgba(73, 54, 40, 0.06);
+}
+
+.card h2 {
+  color: #493628;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-card {
+  background: #e9dfd2;
+  padding: 25px;
+  border-radius: 14px;
+  border-left: 5px solid #8b5e3c;
+}
+
+.profile-card h1 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.profile-card h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.profile-card p {
+  color: #765b49;
+  margin-bottom: 5px;
+}
+
+.counter {
+    text-align: center;
+}
+
+.count-display {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--cobalt);
+    margin: 25px 0;
+}
+
+.counter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.counter-buttons button {
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+.increase {
+    background: var(--cobalt);
+    color: white;
+}
+
+.decrease {
+    background: var(--terracotta);
+    color: white;
+}
+
+.reset {
+    background: #D9C4AB;
+    color: var(--brown);
+}
+
+.subject-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #E8D8C3;
+    border-radius: 8px;
+}
+
+.subject-input {
+    width: 65%;
+    padding: 12px;
+    border: 1px solid #C7B49E;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.add-btn {
+    background: var(--terracotta);
+    color: white;
+    padding: 12px 16px;
 }

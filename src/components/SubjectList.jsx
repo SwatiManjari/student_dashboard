@@ -16,7 +16,7 @@ function SubjectList()
     }
 
     return(
-        <div>
+        <div className="subject-list">
             <h2>My Subjects</h2>
             <ul>
                 {subjects.map((subject)=>
@@ -25,12 +25,13 @@ function SubjectList()
                 })}
             </ul>
             <input
+                className="subject-input"
                 type="text"
                 placeholder="Enter subject name"
                 value={newSubject}
                 onChange={(event)=>setNewSubject(event.target.value)}
             />
-            <button onClick={addSubject}>Add Subject</button>
+            <button className="add-btn" onClick={addSubject}>Add Subject</button>
         </div>
     )
 }

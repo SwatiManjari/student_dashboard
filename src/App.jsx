@@ -1,31 +1,37 @@
-import { useState } from 'react'
-import ProfileCard from "./components/ProfileCard.jsx"
-import Counter from "./components/Counter.jsx"
-import SubjectList from './components/SubjectList.jsx';
+import ProfileCard from "./components/ProfileCard.jsx";
+import Counter from "./components/Counter.jsx";
+import SubjectList from "./components/SubjectList.jsx";
 
 function App() {
-  return(
-    <>
-      <div>
+  return (
+    <div className="dashboard">
+
+      <header className="header">
         <h1>Student Dashboard</h1>
-        <p>Welcome to your dashboard!</p>
-      </div>
-      <ProfileCard
-        name="Swati Manjari Panda"
-        course="BSc Computer Science"
-        college="Gangadhar Meher University"
-        semester={3}
-      />
-      <ProfileCard
-        name="Gulluu"
-        course="ABCD"
-        college="XYZ"
-        semester={4}
-      />
-      <Counter/>
-      <SubjectList/>
-    </>
+        <p>Welcome back! Ready to make progress today?</p>
+      </header>
+
+      <section className="profile-section">
+        <ProfileCard
+          name="Swati Manjari Panda"
+          course="BSc Computer Science"
+          college="Gangadhar Meher University"
+          semester={3}
+        />
+      </section>
+
+      <section className="dashboard-grid">
+        <div className="card">
+          <Counter />
+        </div>
+
+        <div className="card">
+          <SubjectList />
+        </div>
+      </section>
+
+    </div>
   );
 }
 
-export default App
+export default App;
