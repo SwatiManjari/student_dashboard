@@ -9,8 +9,13 @@ function SubjectList()
     const [newSubject, setNewSubject] = useState("");
 
     function addSubject(){
+        const trimmedSubject = newSubject.trim();
         if(newSubject.trim()==="")
             return;
+        if (subjects.includes(trimmedSubject)) {
+        alert("Subject already exists!");
+        return;
+        }
         setSubjects([...subjects,newSubject]);
         setNewSubject("");
     }
@@ -22,16 +27,18 @@ function SubjectList()
     return(
         <div className="subject-list">
             <h2>My Subjects</h2>
-            <ul>
-                {subjects.map((subject,index)=>
-                {
-                    return <li key={subject}>{subject}
+            {subjects.length === 0 ? (
+            <p>No subjects added yet!</p>) :
+            (<ul>
+                {subjects.map((subject, index) => (
+                    <li key={index}>
+                        {subject}
                         <button onClick={() => removeSubject(index)}>
                             Remove
                         </button>
                     </li>
-                })}
-            </ul>
+                ))}
+            </ul>)}
             <input
                 className="subject-input"
                 type="text"
