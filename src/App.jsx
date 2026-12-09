@@ -1,6 +1,7 @@
 import ProfileCard from "./components/ProfileCard.jsx";
 import Counter from "./components/Counter.jsx";
 import SubjectList from "./components/SubjectList.jsx";
+import Welcome from "./components/Welcome.jsx";
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
           <SubjectList />
         </div>
       </section>
-
+    <Welcome/>
     </div>
   );
 }
