@@ -15,13 +15,21 @@ function SubjectList()
         setNewSubject("");
     }
 
+    function removeSubject(index) {
+        setSubjects(subjects.filter((_, i) => i !== index));
+    }
+
     return(
         <div className="subject-list">
             <h2>My Subjects</h2>
             <ul>
-                {subjects.map((subject)=>
+                {subjects.map((subject,index)=>
                 {
-                    return <li key={subject}>{subject}</li>
+                    return <li key={subject}>{subject}
+                        <button onClick={() => removeSubject(index)}>
+                            Remove
+                        </button>
+                    </li>
                 })}
             </ul>
             <input
