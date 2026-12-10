@@ -55,6 +55,9 @@ function SubjectList()
                 onChange={(event)=>setNewSubject(event.target.value)}
             />
             <button className="add-btn" onClick={addSubject}>Add Subject</button>
+            <button className="clear-btn" onClick={() => setSubjects([])}>
+                Clear All
+            </button>
         </div>
     )
 }
